@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+.env
+.env.*
+!.env.example
+.vercel
+.env*
+
+*.tsbuildinfo
+
+# Резервные копии
+app/*backup*
+app/*before-*
