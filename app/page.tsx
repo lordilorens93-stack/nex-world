@@ -53,6 +53,8 @@ export default function Home() {
   const [filter, setFilter] = useState<'all' | 'personal' | 'groups'>('all');
   const [query, setQuery] = useState('');
   const [message, setMessage] = useState('');
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const [emojiTab, setEmojiTab] = useState<'standard' | 'nex'>('nex');
   const [messagesByChat, setMessagesByChat] = useState<Record<number, Message[]>>({});
   const [storageReady, setStorageReady] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(true);
@@ -941,7 +943,19 @@ export default function Home() {
           <div className="message-area"><div className="date-divider"><span>СЕГОДНЯ</span></div><div className="encryption-note"><LockKeyhole size={13} /> Сообщения защищены. Шифрование будет подключено до публичного запуска.</div>
             {messages.map((item) => <div key={item.id} className={`message-row ${item.from === 'me' ? 'mine' : ''}`}>{item.from === 'me' ? <><div className="message-bubble">{item.text}<div className="message-meta"><time>{item.time}</time><CheckCheck size={14} /></div></div><button type="button" className="message-sender-avatar" onClick={() => setProfileOpen(true)} aria-label="Открыть мой профиль">{profile.avatar ? <img src={profile.avatar} alt="" /> : 'LL'}</button></> : <><button type="button" className="message-sender-avatar" onClick={() => activeChat.peerUserId && void openUserProfile(activeChat.peerUserId)} aria-label="Открыть профиль собеседника">{activeChat.avatarUrl ? <img src={activeChat.avatarUrl} alt="" /> : activeChat.initials}</button><div className="message-bubble">{item.text}<div className="message-meta"><time>{item.time}</time></div></div></>}</div>)}
           </div>
-          <div className="composer-wrap"><div className="composer"><button className="composer-icon" onClick={() => setNotice('Прикрепление файлов подключим вместе с файловым хранилищем.')} aria-label="Прикрепить файл"><Paperclip size={19} /></button><input value={message} onChange={(event) => setMessage(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); } }} placeholder="Напишите сообщение..." /><button className="composer-icon" onClick={() => setNotice('Панель эмодзи будет добавлена позже.')} aria-label="Эмодзи"><Smile size={19} /></button><button className="send-button" onClick={sendMessage} aria-label="Отправить"><Send size={17} /></button></div><div className="composer-hint"><span>Enter — отправить</span><span>Ваше пространство общения <ShieldCheck size={12} /></span></div></div>
+          <div className="composer-wrap">{showEmojiPicker && <div className="emoji-panel">
+  <div className="emoji-panel-head">
+    <strong>NEX EMOJI</strong>
+    <button type="button" className={emojiTab === 'standard' ? 'selected' : ''} onClick={() => setEmojiTab('standard')}>Обычные</button>
+    <button type="button" className={emojiTab === 'nex' ? 'selected' : ''} onClick={() => setEmojiTab('nex')}>NEX ✦</button>
+  </div>
+  <div className="emoji-grid">
+    {(emojiTab === 'nex'
+      ? ['👾','💚','⚡','🌍','🚀','💎','👑','🛸','😎','😍','😂','🥳','😭','😡','🤔','🥹','😘','🔥','✨','🤝','🫶','💫','🖤','👋']
+      : ['😀','😃','😄','😁','😆','😂','🤣','😊','😍','🥰','😘','😎','🤔','🙄','😭','😢','😡','🤬','🥳','😴','🤗','👍','👎','❤️','💚','🔥','✨','🙏','👏','🤝','🎉','🌍']
+    ).map((emoji, index) => <button type="button" key={emoji + index} onClick={() => setMessage(current => current + emoji)}>{emoji}</button>)}
+  </div>
+</div>}<div className="composer"><button className="composer-icon" onClick={() => setNotice('Прикрепление файлов подключим вместе с файловым хранилищем.')} aria-label="Прикрепить файл"><Paperclip size={19} /></button><input value={message} onChange={(event) => setMessage(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); } }} placeholder="Напишите сообщение..." /><button className="composer-icon" onClick={() => setShowEmojiPicker(value => !value)} aria-label="Эмодзи"><Smile size={19} /></button><button className="send-button" onClick={sendMessage} aria-label="Отправить"><Send size={17} /></button></div><div className="composer-hint"><span>Enter — отправить</span><span>Ваше пространство общения <ShieldCheck size={12} /></span></div></div>
         </section>
 
         {detailsOpen && <aside className="details glass-panel"><div className="details-head"><span>ИНФОРМАЦИЯ</span><button className="icon-button small mobile-close" onClick={() => setDetailsOpen(false)}><X size={17} /></button></div><div className="contact-card"><div className={`contact-avatar ${activeChat.color}`}>{activeChat.initials}{activeChat.online && <i />}</div><h2>{activeChat.name}</h2><p>{activeChat.handle}</p><div className="status-pill"><i /> {activeChat.online ? 'В сети' : 'Недавно был(а)'}</div></div><div className="detail-actions"><button onClick={() => setNotice('Уведомления для диалога будут настраиваться здесь.')}><Bell size={16} /><span>Уведомления</span><ChevronDown size={14} /></button><button onClick={() => setNotice('Поиск по истории диалога будет добавлен.')}><Search size={16} /><span>Поиск в чате</span><ChevronDown size={14} /></button></div><div className="detail-section"><div className="detail-section-title">ОБЩИЕ МАТЕРИАЛЫ <span>0</span></div><div className="media-placeholder"><div><ImageIcon size={19} /><span>Медиафайлы</span></div><div><FileText size={19} /><span>Документы</span></div></div></div><div className="detail-section"><div className="detail-section-title">ДЕЙСТВИЯ</div><button className="danger-action" onClick={() => setNotice('Управление блокировками будет доступно в настройках безопасности.')}><Archive size={16} /> Заблокировать пользователя</button></div><div className="security-card"><ShieldCheck size={18} /><div><strong>NEX SECURITY</strong><span>Настройки приватности и защиты</span></div></div></aside>}
