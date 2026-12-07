@@ -34,7 +34,7 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Install Android SDK packages
-        run: sdkmanager "platform-tools" "platforms;android-37"
+        run: sdkmanager --list
 
       - name: Install dependencies
         run: npm ci
