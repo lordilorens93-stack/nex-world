@@ -509,7 +509,13 @@ export default function Home() {
           });
         }
       )
-      .subscribe();
+      .subscribe((status, err) => {
+        console.log('[NEX WORLD Realtime]', status, err ?? '');
+        if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+          console.error('Ошибка Realtime:', err);
+          setNotice('Ошибка подключения к сообщениям. Проверь интернет.');
+        }
+      });
 
     async function loadMessages() {
       const { data, error } = await supabase
