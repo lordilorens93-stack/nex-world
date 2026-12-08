@@ -443,3 +443,35 @@ button.top-avatar:focus-visible {
 .emoji-panel-head{display:flex;align-items:center;gap:7px;margin-bottom:10px}.emoji-panel-head strong{font-size:9px;letter-spacing:.15em;color:var(--lime);margin-right:auto}.emoji-panel-head button{border:1px solid transparent;border-radius:7px;background:transparent;color:#89968c;padding:6px 9px;font-size:9px}.emoji-panel-head button.selected{color:var(--lime);background:rgba(184,255,112,.09);border-color:rgba(184,255,112,.18)}
 .emoji-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;max-height:170px;overflow-y:auto}.emoji-grid button{height:35px;border:1px solid transparent;border-radius:8px;background:rgba(255,255,255,.025);font-size:21px}.emoji-grid button:hover{background:rgba(184,255,112,.1);border-color:rgba(184,255,112,.18)}
 @media(max-width:480px){.emoji-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.emoji-panel{padding:9px}}
+
+/* NEX WORLD — Friends */
+.friend-action-button,
+.friend-secondary-button {
+  border: 1px solid rgba(184, 255, 112, 0.24);
+  border-radius: 9px;
+  padding: 8px 11px;
+  background: rgba(184, 255, 112, 0.09);
+  color: var(--lime);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.friend-action-button:hover,
+.friend-secondary-button:hover {
+  background: rgba(184, 255, 112, 0.17);
+  border-color: rgba(184, 255, 112, 0.48);
+}
+
+.friend-secondary-button {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #aab4ac;
+}
+
+.friend-action-button:disabled,
+.friend-secondary-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
